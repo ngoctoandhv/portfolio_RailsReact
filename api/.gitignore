@@ -1,0 +1,13 @@
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/storage/*
+!/storage/.keep
+.byebug_history
+.env
+/public/assets
+/public/packs
+/node_modules
+*.pid
+*.sock

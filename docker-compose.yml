@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: portfolio_development
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+
+  api:
+    build: ./api
+    command: bundle exec puma -C config/puma.rb
+    volumes:
+      - ./api:/app
+      - bundle_cache:/usr/local/bundle
+    ports:
+      - "3001:3000"
+    environment:
+      DB_HOST: db
+      RAILS_ENV: development
+      DATABASE_URL: postgresql://postgres:password@db/portfolio_development
+    depends_on:
+      - db
+
+  client:
+    build: ./client
+    command: npm run dev -- --host
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
+  bundle_cache:

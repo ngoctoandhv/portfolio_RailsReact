@@ -1,0 +1,26 @@
+source "https://rubygems.org"
+
+ruby "~> 3.3"
+
+gem "rails", "~> 8.0"
+gem "pg", "~> 1.1"
+gem "puma", "~> 6.0"
+gem "devise"
+gem "rack-cors"
+gem "rack-session", "~> 1.0"
+gem "image_processing", "~> 1.2"
+gem "aws-sdk-s3", require: false
+gem "cloudinary"
+gem "bootsnap", require: false
+gem "tzinfo-data", platforms: %i[ mswin mswin64 mingw x64_mingw jruby ]
+
+group :development, :test do
+  gem "rspec-rails"
+  gem "factory_bot_rails"
+  gem "faker"
+  gem "debug", platforms: %i[ mri mswin mswin64 mingw x64_mingw ]
+end
+
+group :development do
+  gem "error_highlight", ">= 0.4.0", platforms: [:ruby]
+end

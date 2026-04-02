@@ -1,0 +1,18 @@
+# Rails
+api/log/*
+api/tmp/*
+!api/log/.keep
+!api/tmp/.keep
+api/storage/*
+!api/storage/.keep
+api/.env
+api/*.pid
+api/*.sock
+
+# Node
+client/node_modules/
+client/dist/
+
+# OS
+.DS_Store
+*.swp
